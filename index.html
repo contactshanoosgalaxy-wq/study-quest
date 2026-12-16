@@ -101,7 +101,7 @@ function play(){if(V.i>=V.q.length)return done();var id=V.q[V.i],d=D[id],h=head(
 h+='<div class="row sp mu"><span>'+M[d[0]]+'</span><span>'+(V.i+1)+'/'+V.q.length+'</span></div><div class="bar"><i style="width:'+V.i/V.q.length*100+'%"></i></div><div class="card"><b>'+d[1]+'</b>';
 if(V.mode=="quiz"){if(!V.ord)V.ord=sh([0,1,2,3]);
 V.ord.forEach(function(k){var c="o";if(V.ans!=null){if(k==d[3])c+=" ok";else if(k==V.ans)c+=" no"}h+='<button class="'+c+'" '+(V.ans!=null?'disabled':'onclick="pick('+k+')"')+'>'+d[2][k]+'</button>'});
-if(V.ans!=null)h+='<div class="ex">'+(V.ans==d[3]?'✅ Correct. ':'❌ Not quite. ')+d[4]+'<br><a href="https://claude.ai/artifact/KNjWSJ64AY3yrzRdzjYKjw" target="_blank">📖 Full long answer in the question bank</a></div><p><button class="p" onclick="nxt()">Next →</button></p>'}
+if(V.ans!=null)h+='<div class="ex">'+(V.ans==d[3]?'✅ Correct. ':'❌ Not quite. ')+d[4]+'<br><a href="question-bank.pdf" target="_blank">📖 Full long answer in the question bank</a></div><p><button class="p" onclick="nxt()">Next →</button></p>'}
 else{if(!V.show)h+='<p><button class="p" onclick="V.show=true;draw()">Show answer</button></p>';
 else h+='<div class="ex"><b>'+d[2][d[3]]+'</b><br>'+d[4]+'</div><p class="row"><button class="p" onclick="gotit(1)">Got it</button><button onclick="gotit(0)">Again later</button></p>'}
 return h+'</div><button onclick="V={mode:\'home\'};draw()">✕ Exit</button>'}
